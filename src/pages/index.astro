@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+
+const stats = [
+  { n: '≈100,000', t: 'homes\' worth of electricity used by one typical AI-focused data center', s: 'The largest planned sites may use 20× that.' },
+  { n: '≈ 12,259', t: 'data centers around the world' },
+  { n: '800 B L', t: 'liters of water consumed indirectly by U.S. data centers in 2023, through the power they use', s: 'Enough drinking and household water for about 29 million people.' },
+  { n: '−7.2%', t: 'average change in home values within one mile of a data center', s: 'Declines now begin when a project is announced.' },
+];
+
+const sections = [
+  { href: 'energy.html', title: 'Energy', text: 'Data centers now decide where power plants go, and residents are increasingly paying the bill.' },
+  { href: 'water.html', title: 'Water', text: 'Cooling, power generation and chipmaking all draw water, often where it is already short.' },
+  { href: 'hidden-impacts.html', title: 'Hidden impacts', text: 'Heat, noise, light, concrete, chips and land: costs that rarely appear in a sustainability report.' },
+  { href: 'metrics.html', title: 'Metrics', text: 'What gets measured, how accurate it is, and what is left out.' },
+  { href: 'case-studies.html', title: 'Places', text: 'From Memphis to Querétaro: what happens in a community when a data center arrives.' },
+  { href: 'solutions.html', title: 'Solutions', text: 'What policymakers, designers and planners are already doing, and where you come in.' },
+];
+---
+<Base title="Home">
+  <section class="hero wrap">
+    <div class="hero-text">
+      <h1>Data centers</h1>
+      <p class="lede">Data centers are a fundamental part of our modern society and allow our modern tech to run from searches to LLM prompts. They also use many unsustainable practices which this site will cover.</p>
+      <p class="map-link"><a href="https://cleanview.co/data-centers/us" target="_blank" rel="noopener">Interactive map of US data centers, by Cleanview →</a></p>
+    </div>
+    <picture class="globe-fig">
+      <source media="(prefers-reduced-motion: reduce)" srcset="./earth-still.webp" />
+      <img src="./rotating-earth.gif" width="400" height="400" alt="Earth rotating, with blue oceans and white cloud cover" />
+    </picture>
+  </section>
+
+  <section class="wrap block">
+    <div class="stats">
+      {stats.map((s) => (
+        <div class="stat"><b>{s.n}</b><span>{s.t}</span>{s.s && <small>{s.s}</small>}</div>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap block">
+    <h2>Explore</h2>
+    <ul class="index">
+      {sections.map((s) => (
+        <li><a href={s.href}>
+          <span class="idx-title">{s.title}</span>
+          <span class="idx-text">{s.text}</span>
+          <span class="idx-arrow" aria-hidden="true">→</span>
+        </a></li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 2rem;
+    align-items: center;
+    padding-top: 4.5rem;
+    padding-bottom: 2rem;
+  }
+  .hero h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); max-width: 16ch; letter-spacing: -.035em; }
+  .hero .lede { font-size: clamp(1.05rem, 1.6vw, 1.2rem); }
+  .map-link { margin: 1.5rem 0 0; font-size: .95rem; }
+  .globe-fig { margin: 0; justify-self: center; width: 100%; max-width: 34rem; }
+  .globe-fig img { display: block; width: 100%; height: auto; }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding-top: 3rem; }
+    .globe-fig { order: -1; max-width: 26rem; justify-self: start; }
+  }
+
+  .block { padding-top: 3.5rem; }
+  .block h2 { font-size: 1.5rem; margin: 0 0 1.25rem; }
+  .narrow { max-width: 46rem; }
+  .questions { padding-left: 1.2rem; margin: 0; }
+  .questions li { margin: .6rem 0; padding-left: .3rem; }
+
+  .index { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .index li { border-bottom: 1px solid var(--rule); }
+  .index a {
+    display: grid;
+    grid-template-columns: minmax(8rem, 13rem) minmax(0, 1fr) auto;
+    gap: .5rem 2rem;
+    align-items: baseline;
+    padding: 1.1rem .25rem;
+    color: var(--ink);
+    text-decoration: none;
+    transition: background .15s;
+  }
+  .index a:hover { background: var(--glow); }
+  .idx-title { font-weight: 600; }
+  .idx-text { color: var(--muted); font-size: .95rem; }
+  .idx-arrow { color: var(--accent); }
+  @media (max-width: 640px) {
+    .index a { grid-template-columns: 1fr auto; }
+    .idx-text { grid-column: 1 / -1; grid-row: 2; }
+  }
+</style>
