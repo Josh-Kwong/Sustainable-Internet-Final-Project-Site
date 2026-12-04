@@ -44,15 +44,3 @@ Reusable HTML blocks you can drop into any Markdown page:
 
 Stat colors: `stat` (rust), `stat water` (blue) or `stat good` (green).
 Tag colors: `energy`, `water`, `heat`, `noise`, `land`, `community` or `win`.
-
-## Deploy (free)
-
-**GitHub Pages:** push the repo, then go to Settings → Pages → Source: GitHub Actions and use Astro's official workflow (https://docs.astro.build/en/guides/deploy/github/). If the site lives at `username.github.io/repo-name`, set `site` and `base` in `astro.config.mjs`.
-
-**Cloudflare Pages / Netlify:** connect the repo. Build command: `npm run build`. Output folder: `dist`.
-
-## Before you submit
-
-- [ ] Search for `TODO` and add source links (see `about.md`)
-- [ ] Double-check each figure against the lecture slides and the original sources
-- [ ] After deploying, run the URL through websitecarbon.com and put the result on the About page
